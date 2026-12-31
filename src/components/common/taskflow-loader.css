@@ -1,0 +1,156 @@
+/* TaskFlow Full-Screen Branded Loader */
+.taskflow-loader {
+  --tf-loader-cream: #fff9ed;
+  --tf-loader-coral: #ff795c;
+  --tf-loader-yellow: #ffdc59;
+  --tf-loader-blue: #96cff0;
+  --tf-loader-charcoal: #202124;
+  --tf-loader-muted: #646158;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: var(--tf-loader-cream);
+  font-family: "Inter Variable", "Inter", Arial, sans-serif;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.taskflow-loader .logo {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taskflow-loader .logo-mark {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  transform: rotate(-25deg);
+}
+
+.taskflow-loader .stroke {
+  position: absolute;
+  height: 23px;
+  background: var(--tf-loader-coral);
+  border: 2.5px solid var(--tf-loader-charcoal);
+  border-radius: 50px;
+  box-shadow: 3px 4px 0 var(--tf-loader-charcoal);
+  animation: tf-loader-flow 1.2s ease-in-out infinite;
+}
+
+.taskflow-loader .stroke-one {
+  width: 63px;
+  top: 10px;
+  left: 5px;
+}
+
+.taskflow-loader .stroke-two {
+  width: 70px;
+  top: 40px;
+  left: 1px;
+  animation-delay: 0.18s;
+}
+
+@keyframes tf-loader-flow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.taskflow-loader .loader-title {
+  font-family: "Bricolage Grotesque Variable", "Bricolage Grotesque", Arial, sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: var(--tf-loader-charcoal);
+  margin-top: 12px;
+  line-height: 1.1;
+}
+
+.taskflow-loader .loader-description {
+  font-size: 14px;
+  color: var(--tf-loader-muted);
+  margin-top: 8px;
+}
+
+.taskflow-loader .loading-dots {
+  display: flex;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.taskflow-loader .dot {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--tf-loader-charcoal);
+  border-radius: 50%;
+  animation: tf-loader-bounce 1.2s ease-in-out infinite;
+}
+
+.taskflow-loader .dot:nth-child(1) {
+  background: var(--tf-loader-coral);
+}
+
+.taskflow-loader .dot:nth-child(2) {
+  background: var(--tf-loader-yellow);
+  animation-delay: 0.15s;
+}
+
+.taskflow-loader .dot:nth-child(3) {
+  background: var(--tf-loader-blue);
+  animation-delay: 0.3s;
+}
+
+@keyframes tf-loader-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  40% {
+    transform: translateY(-8px) scale(1.15);
+  }
+}
+
+.taskflow-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Dark Mode */
+.dark .taskflow-loader {
+  background: #202521;
+}
+
+.dark .taskflow-loader .loader-title {
+  color: #fff9ed;
+}
+
+.dark .taskflow-loader .loader-description {
+  color: #c4c8bd;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .taskflow-loader .stroke,
+  .taskflow-loader .dot {
+    animation: none;
+  }
+
+  .taskflow-loader {
+    transition: none;
+  }
+}
